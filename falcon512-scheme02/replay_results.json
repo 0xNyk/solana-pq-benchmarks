@@ -1,0 +1,5263 @@
+{
+  "metadata": {
+    "generated_at_utc": "2026-12-20T13:28:38.743010+00:00",
+    "source_dataset": "mainnet_defi_1000tx_replay.json",
+    "source_slot_range": [
+      482543699,
+      483604170
+    ],
+    "total_transactions": 1000,
+    "wire_constants": {
+      "txv2_fixed_header_bytes": 42,
+      "static_account_bytes": 32,
+      "ed25519_typed_signer_bytes": 65,
+      "mldsa44_typed_signer_bytes": 3734,
+      "mldsa44_breakdown": "1B scheme (0x01) + 1B bump + 1,312B pk + 2,420B sig",
+      "fndsa512_typed_signer_bytes": 1565,
+      "fndsa512_raw_crypto_bytes": 1563,
+      "fndsa512_breakdown": "1B scheme (0x02) + 1B bump + 897B pk + 666B padded sig",
+      "fndsa512_savings_vs_mldsa44_bytes": 2169,
+      "fndsa512_savings_vs_mldsa44_pct": 58.09
+    }
+  },
+  "summary": [
+    {
+      "group": "ALL (1,000 txs)",
+      "count": 1000,
+      "multi_signer_count": 136,
+      "multi_signer_pct": 13.6,
+      "max_signers": 3,
+      "scenarios": {
+        "scen_a_ed25519": {
+          "dist": {
+            "min": 259,
+            "p50": 1325,
+            "mean": 1444.1,
+            "p95": 2639,
+            "p99": 2738,
+            "max": 3201
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2771,
+              "headroom_min": 895,
+              "headroom_mean": 2651.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6867,
+              "headroom_min": 4991,
+              "headroom_mean": 6747.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10963,
+              "headroom_min": 9087,
+              "headroom_mean": 10843.9
+            }
+          }
+        },
+        "scen_a_mldsa44": {
+          "dist": {
+            "min": 3928,
+            "p50": 4994,
+            "mean": 5113.1,
+            "p95": 6308,
+            "p99": 6407,
+            "max": 6870
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 914,
+              "breaks_pct": 91.4,
+              "headroom_p50": -898,
+              "headroom_min": -2774,
+              "headroom_mean": -1017.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3198,
+              "headroom_min": 1322,
+              "headroom_mean": 3078.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7294,
+              "headroom_min": 5418,
+              "headroom_mean": 7174.9
+            }
+          }
+        },
+        "scen_a_fndsa512": {
+          "dist": {
+            "min": 1759,
+            "p50": 2825,
+            "mean": 2944.1,
+            "p95": 4139,
+            "p99": 4238,
+            "max": 4701
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 63,
+              "breaks_pct": 6.3,
+              "headroom_p50": 1271,
+              "headroom_min": -605,
+              "headroom_mean": 1151.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5367,
+              "headroom_min": 3491,
+              "headroom_mean": 5247.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9463,
+              "headroom_min": 7587,
+              "headroom_mean": 9343.9
+            }
+          }
+        },
+        "scen_b_ed25519": {
+          "dist": {
+            "min": 259,
+            "p50": 1325,
+            "mean": 1444.1,
+            "p95": 2639,
+            "p99": 2738,
+            "max": 3201
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2771,
+              "headroom_min": 895,
+              "headroom_mean": 2651.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6867,
+              "headroom_min": 4991,
+              "headroom_mean": 6747.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10963,
+              "headroom_min": 9087,
+              "headroom_mean": 10843.9
+            }
+          }
+        },
+        "scen_b_mldsa44": {
+          "dist": {
+            "min": 3928,
+            "p50": 5131,
+            "mean": 5619.4,
+            "p95": 9055,
+            "p99": 9658,
+            "max": 12793
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 917,
+              "breaks_pct": 91.7,
+              "headroom_p50": -1035,
+              "headroom_min": -8697,
+              "headroom_mean": -1523.4
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 104,
+              "breaks_pct": 10.4,
+              "headroom_p50": 3061,
+              "headroom_min": -4601,
+              "headroom_mean": 2572.6
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 1,
+              "breaks_pct": 0.1,
+              "headroom_p50": 7157,
+              "headroom_min": -505,
+              "headroom_mean": 6668.6
+            }
+          }
+        },
+        "scen_b_fndsa512": {
+          "dist": {
+            "min": 1759,
+            "p50": 2962,
+            "mean": 3151.1,
+            "p95": 4717,
+            "p99": 5320,
+            "max": 6286
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 162,
+              "breaks_pct": 16.2,
+              "headroom_p50": 1134,
+              "headroom_min": -2190,
+              "headroom_mean": 944.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5230,
+              "headroom_min": 1906,
+              "headroom_mean": 5040.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9326,
+              "headroom_min": 6002,
+              "headroom_mean": 9136.9
+            }
+          }
+        },
+        "scen_c_plus1_ed25519": {
+          "dist": {
+            "min": 356,
+            "p50": 1422,
+            "mean": 1541.1,
+            "p95": 2736,
+            "p99": 2835,
+            "max": 3298
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2674,
+              "headroom_min": 798,
+              "headroom_mean": 2554.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6770,
+              "headroom_min": 4894,
+              "headroom_mean": 6650.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10866,
+              "headroom_min": 8990,
+              "headroom_mean": 10746.9
+            }
+          }
+        },
+        "scen_c_plus1_mldsa44": {
+          "dist": {
+            "min": 7694,
+            "p50": 8897,
+            "mean": 9385.4,
+            "p95": 12821,
+            "p99": 13424,
+            "max": 16559
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4801,
+              "headroom_min": -12463,
+              "headroom_mean": -5289.4
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 822,
+              "breaks_pct": 82.2,
+              "headroom_p50": -705,
+              "headroom_min": -8367,
+              "headroom_mean": -1193.4
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 96,
+              "breaks_pct": 9.6,
+              "headroom_p50": 3391,
+              "headroom_min": -4271,
+              "headroom_mean": 2902.6
+            }
+          }
+        },
+        "scen_c_plus1_fndsa512": {
+          "dist": {
+            "min": 3356,
+            "p50": 4559,
+            "mean": 4748.1,
+            "p95": 6314,
+            "p99": 6917,
+            "max": 7883
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 715,
+              "breaks_pct": 71.5,
+              "headroom_p50": -463,
+              "headroom_min": -3787,
+              "headroom_mean": -652.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3633,
+              "headroom_min": 309,
+              "headroom_mean": 3443.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7729,
+              "headroom_min": 4405,
+              "headroom_mean": 7539.9
+            }
+          }
+        },
+        "scen_c_plus2_ed25519": {
+          "dist": {
+            "min": 453,
+            "p50": 1519,
+            "mean": 1638.1,
+            "p95": 2833,
+            "p99": 2932,
+            "max": 3395
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2577,
+              "headroom_min": 701,
+              "headroom_mean": 2457.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6673,
+              "headroom_min": 4797,
+              "headroom_mean": 6553.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10769,
+              "headroom_min": 8893,
+              "headroom_mean": 10649.9
+            }
+          }
+        },
+        "scen_c_plus2_mldsa44": {
+          "dist": {
+            "min": 11460,
+            "p50": 12663,
+            "mean": 13151.4,
+            "p95": 16587,
+            "p99": 17190,
+            "max": 20325
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8567,
+              "headroom_min": -16229,
+              "headroom_mean": -9055.4
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4471,
+              "headroom_min": -12133,
+              "headroom_mean": -4959.4
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 698,
+              "breaks_pct": 69.8,
+              "headroom_p50": -375,
+              "headroom_min": -8037,
+              "headroom_mean": -863.4
+            }
+          }
+        },
+        "scen_c_plus2_fndsa512": {
+          "dist": {
+            "min": 4953,
+            "p50": 6156,
+            "mean": 6345.1,
+            "p95": 7911,
+            "p99": 8514,
+            "max": 9480
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -2060,
+              "headroom_min": -5384,
+              "headroom_mean": -2249.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 25,
+              "breaks_pct": 2.5,
+              "headroom_p50": 2036,
+              "headroom_min": -1288,
+              "headroom_mean": 1846.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6132,
+              "headroom_min": 2808,
+              "headroom_mean": 5942.9
+            }
+          }
+        },
+        "fixed_1sig_ed25519": {
+          "dist": {
+            "min": 259,
+            "p50": 1316,
+            "mean": 1430.7,
+            "p95": 2639,
+            "p99": 2738,
+            "max": 3201
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2780,
+              "headroom_min": 895,
+              "headroom_mean": 2665.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6876,
+              "headroom_min": 4991,
+              "headroom_mean": 6761.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10972,
+              "headroom_min": 9087,
+              "headroom_mean": 10857.3
+            }
+          }
+        },
+        "fixed_1sig_mldsa44": {
+          "dist": {
+            "min": 3928,
+            "p50": 4985,
+            "mean": 5099.7,
+            "p95": 6308,
+            "p99": 6407,
+            "max": 6870
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 893,
+              "breaks_pct": 89.3,
+              "headroom_p50": -889,
+              "headroom_min": -2774,
+              "headroom_mean": -1003.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3207,
+              "headroom_min": 1322,
+              "headroom_mean": 3092.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7303,
+              "headroom_min": 5418,
+              "headroom_mean": 7188.3
+            }
+          }
+        },
+        "fixed_1sig_fndsa512": {
+          "dist": {
+            "min": 1759,
+            "p50": 2816,
+            "mean": 2930.7,
+            "p95": 4139,
+            "p99": 4238,
+            "max": 4701
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 63,
+              "breaks_pct": 6.3,
+              "headroom_p50": 1280,
+              "headroom_min": -605,
+              "headroom_mean": 1165.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5376,
+              "headroom_min": 3491,
+              "headroom_mean": 5261.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9472,
+              "headroom_min": 7587,
+              "headroom_mean": 9357.3
+            }
+          }
+        },
+        "fixed_2sig_ed25519": {
+          "dist": {
+            "min": 356,
+            "p50": 1413,
+            "mean": 1527.7,
+            "p95": 2736,
+            "p99": 2835,
+            "max": 3298
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2683,
+              "headroom_min": 798,
+              "headroom_mean": 2568.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6779,
+              "headroom_min": 4894,
+              "headroom_mean": 6664.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10875,
+              "headroom_min": 8990,
+              "headroom_mean": 10760.3
+            }
+          }
+        },
+        "fixed_2sig_mldsa44": {
+          "dist": {
+            "min": 7694,
+            "p50": 8751,
+            "mean": 8865.7,
+            "p95": 10074,
+            "p99": 10173,
+            "max": 10636
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4655,
+              "headroom_min": -6540,
+              "headroom_mean": -4769.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 790,
+              "breaks_pct": 79.0,
+              "headroom_p50": -559,
+              "headroom_min": -2444,
+              "headroom_mean": -673.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3537,
+              "headroom_min": 1652,
+              "headroom_mean": 3422.3
+            }
+          }
+        },
+        "fixed_2sig_fndsa512": {
+          "dist": {
+            "min": 3356,
+            "p50": 4413,
+            "mean": 4527.7,
+            "p95": 5736,
+            "p99": 5835,
+            "max": 6298
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 678,
+              "breaks_pct": 67.8,
+              "headroom_p50": -317,
+              "headroom_min": -2202,
+              "headroom_mean": -431.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3779,
+              "headroom_min": 1894,
+              "headroom_mean": 3664.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7875,
+              "headroom_min": 5990,
+              "headroom_mean": 7760.3
+            }
+          }
+        },
+        "fixed_3sig_ed25519": {
+          "dist": {
+            "min": 453,
+            "p50": 1510,
+            "mean": 1624.7,
+            "p95": 2833,
+            "p99": 2932,
+            "max": 3395
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2586,
+              "headroom_min": 701,
+              "headroom_mean": 2471.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6682,
+              "headroom_min": 4797,
+              "headroom_mean": 6567.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10778,
+              "headroom_min": 8893,
+              "headroom_mean": 10663.3
+            }
+          }
+        },
+        "fixed_3sig_mldsa44": {
+          "dist": {
+            "min": 11460,
+            "p50": 12517,
+            "mean": 12631.7,
+            "p95": 13840,
+            "p99": 13939,
+            "max": 14402
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8421,
+              "headroom_min": -10306,
+              "headroom_mean": -8535.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4325,
+              "headroom_min": -6210,
+              "headroom_mean": -4439.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 657,
+              "breaks_pct": 65.7,
+              "headroom_p50": -229,
+              "headroom_min": -2114,
+              "headroom_mean": -343.7
+            }
+          }
+        },
+        "fixed_3sig_fndsa512": {
+          "dist": {
+            "min": 4953,
+            "p50": 6010,
+            "mean": 6124.7,
+            "p95": 7333,
+            "p99": 7432,
+            "max": 7895
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1914,
+              "headroom_min": -3799,
+              "headroom_mean": -2028.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2182,
+              "headroom_min": 297,
+              "headroom_mean": 2067.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6278,
+              "headroom_min": 4393,
+              "headroom_mean": 6163.3
+            }
+          }
+        },
+        "fixed_4sig_ed25519": {
+          "dist": {
+            "min": 550,
+            "p50": 1607,
+            "mean": 1721.7,
+            "p95": 2930,
+            "p99": 3029,
+            "max": 3492
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2489,
+              "headroom_min": 604,
+              "headroom_mean": 2374.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6585,
+              "headroom_min": 4700,
+              "headroom_mean": 6470.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10681,
+              "headroom_min": 8796,
+              "headroom_mean": 10566.3
+            }
+          }
+        },
+        "fixed_4sig_mldsa44": {
+          "dist": {
+            "min": 15226,
+            "p50": 16283,
+            "mean": 16397.7,
+            "p95": 17606,
+            "p99": 17705,
+            "max": 18168
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -12187,
+              "headroom_min": -14072,
+              "headroom_mean": -12301.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8091,
+              "headroom_min": -9976,
+              "headroom_mean": -8205.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3995,
+              "headroom_min": -5880,
+              "headroom_mean": -4109.7
+            }
+          }
+        },
+        "fixed_4sig_fndsa512": {
+          "dist": {
+            "min": 6550,
+            "p50": 7607,
+            "mean": 7721.7,
+            "p95": 8930,
+            "p99": 9029,
+            "max": 9492
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1000,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3511,
+              "headroom_min": -5396,
+              "headroom_mean": -3625.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 271,
+              "breaks_pct": 27.1,
+              "headroom_p50": 585,
+              "headroom_min": -1300,
+              "headroom_mean": 470.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4681,
+              "headroom_min": 2796,
+              "headroom_mean": 4566.3
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "Jupiter v6",
+      "count": 200,
+      "multi_signer_count": 51,
+      "multi_signer_pct": 25.5,
+      "max_signers": 3,
+      "scenarios": {
+        "scen_a_ed25519": {
+          "dist": {
+            "min": 589,
+            "p50": 1277,
+            "mean": 1418.2,
+            "p95": 2315,
+            "p99": 3069,
+            "max": 3201
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2818,
+              "headroom_min": 895,
+              "headroom_mean": 2677.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6914,
+              "headroom_min": 4991,
+              "headroom_mean": 6773.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11010,
+              "headroom_min": 9087,
+              "headroom_mean": 10869.8
+            }
+          }
+        },
+        "scen_a_mldsa44": {
+          "dist": {
+            "min": 4258,
+            "p50": 4946,
+            "mean": 5087.2,
+            "p95": 5984,
+            "p99": 6738,
+            "max": 6870
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -850,
+              "headroom_min": -2774,
+              "headroom_mean": -991.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3245,
+              "headroom_min": 1322,
+              "headroom_mean": 3104.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7341,
+              "headroom_min": 5418,
+              "headroom_mean": 7200.8
+            }
+          }
+        },
+        "scen_a_fndsa512": {
+          "dist": {
+            "min": 2089,
+            "p50": 2777,
+            "mean": 2918.2,
+            "p95": 3815,
+            "p99": 4569,
+            "max": 4701
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 6,
+              "breaks_pct": 3.0,
+              "headroom_p50": 1318,
+              "headroom_min": -605,
+              "headroom_mean": 1177.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5414,
+              "headroom_min": 3491,
+              "headroom_mean": 5273.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9510,
+              "headroom_min": 7587,
+              "headroom_mean": 9369.8
+            }
+          }
+        },
+        "scen_b_ed25519": {
+          "dist": {
+            "min": 589,
+            "p50": 1277,
+            "mean": 1418.2,
+            "p95": 2315,
+            "p99": 3069,
+            "max": 3201
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2818,
+              "headroom_min": 895,
+              "headroom_mean": 2677.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6914,
+              "headroom_min": 4991,
+              "headroom_mean": 6773.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11010,
+              "headroom_min": 9087,
+              "headroom_mean": 10869.8
+            }
+          }
+        },
+        "scen_b_mldsa44": {
+          "dist": {
+            "min": 4258,
+            "p50": 5022,
+            "mean": 6041.1,
+            "p95": 9572,
+            "p99": 9682,
+            "max": 12793
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -926,
+              "headroom_min": -8697,
+              "headroom_mean": -1945.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 51,
+              "breaks_pct": 25.5,
+              "headroom_p50": 3170,
+              "headroom_min": -4601,
+              "headroom_mean": 2150.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 1,
+              "breaks_pct": 0.5,
+              "headroom_p50": 7266,
+              "headroom_min": -505,
+              "headroom_mean": 6246.9
+            }
+          }
+        },
+        "scen_b_fndsa512": {
+          "dist": {
+            "min": 2089,
+            "p50": 2853,
+            "mean": 3308.2,
+            "p95": 5234,
+            "p99": 5344,
+            "max": 6286
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 54,
+              "breaks_pct": 27.0,
+              "headroom_p50": 1243,
+              "headroom_min": -2190,
+              "headroom_mean": 787.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5339,
+              "headroom_min": 1906,
+              "headroom_mean": 4883.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9435,
+              "headroom_min": 6002,
+              "headroom_mean": 8979.8
+            }
+          }
+        },
+        "scen_c_plus1_ed25519": {
+          "dist": {
+            "min": 686,
+            "p50": 1374,
+            "mean": 1515.2,
+            "p95": 2412,
+            "p99": 3166,
+            "max": 3298
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2721,
+              "headroom_min": 798,
+              "headroom_mean": 2580.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6817,
+              "headroom_min": 4894,
+              "headroom_mean": 6676.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10913,
+              "headroom_min": 8990,
+              "headroom_mean": 10772.8
+            }
+          }
+        },
+        "scen_c_plus1_mldsa44": {
+          "dist": {
+            "min": 8024,
+            "p50": 8788,
+            "mean": 9807.1,
+            "p95": 13338,
+            "p99": 13448,
+            "max": 16559
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4692,
+              "headroom_min": -12463,
+              "headroom_mean": -5711.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 194,
+              "breaks_pct": 97.0,
+              "headroom_p50": -596,
+              "headroom_min": -8367,
+              "headroom_mean": -1615.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 45,
+              "breaks_pct": 22.5,
+              "headroom_p50": 3500,
+              "headroom_min": -4271,
+              "headroom_mean": 2480.9
+            }
+          }
+        },
+        "scen_c_plus1_fndsa512": {
+          "dist": {
+            "min": 3686,
+            "p50": 4450,
+            "mean": 4905.2,
+            "p95": 6831,
+            "p99": 6941,
+            "max": 7883
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 161,
+              "breaks_pct": 80.5,
+              "headroom_p50": -354,
+              "headroom_min": -3787,
+              "headroom_mean": -809.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3742,
+              "headroom_min": 309,
+              "headroom_mean": 3286.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7838,
+              "headroom_min": 4405,
+              "headroom_mean": 7382.8
+            }
+          }
+        },
+        "scen_c_plus2_ed25519": {
+          "dist": {
+            "min": 783,
+            "p50": 1471,
+            "mean": 1612.2,
+            "p95": 2509,
+            "p99": 3263,
+            "max": 3395
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2624,
+              "headroom_min": 701,
+              "headroom_mean": 2483.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6720,
+              "headroom_min": 4797,
+              "headroom_mean": 6579.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10816,
+              "headroom_min": 8893,
+              "headroom_mean": 10675.8
+            }
+          }
+        },
+        "scen_c_plus2_mldsa44": {
+          "dist": {
+            "min": 11790,
+            "p50": 12554,
+            "mean": 13573.1,
+            "p95": 17104,
+            "p99": 17214,
+            "max": 20325
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8458,
+              "headroom_min": -16229,
+              "headroom_mean": -9477.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4362,
+              "headroom_min": -12133,
+              "headroom_mean": -5381.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 151,
+              "breaks_pct": 75.5,
+              "headroom_p50": -266,
+              "headroom_min": -8037,
+              "headroom_mean": -1285.1
+            }
+          }
+        },
+        "scen_c_plus2_fndsa512": {
+          "dist": {
+            "min": 5283,
+            "p50": 6047,
+            "mean": 6502.2,
+            "p95": 8428,
+            "p99": 8538,
+            "max": 9480
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1951,
+              "headroom_min": -5384,
+              "headroom_mean": -2406.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 15,
+              "breaks_pct": 7.5,
+              "headroom_p50": 2145,
+              "headroom_min": -1288,
+              "headroom_mean": 1689.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6241,
+              "headroom_min": 2808,
+              "headroom_mean": 5785.8
+            }
+          }
+        },
+        "fixed_1sig_ed25519": {
+          "dist": {
+            "min": 589,
+            "p50": 1270,
+            "mean": 1393.0,
+            "p95": 2228,
+            "p99": 3069,
+            "max": 3201
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2826,
+              "headroom_min": 895,
+              "headroom_mean": 2703.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6922,
+              "headroom_min": 4991,
+              "headroom_mean": 6799.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11018,
+              "headroom_min": 9087,
+              "headroom_mean": 10895.0
+            }
+          }
+        },
+        "fixed_1sig_mldsa44": {
+          "dist": {
+            "min": 4258,
+            "p50": 4939,
+            "mean": 5062.0,
+            "p95": 5897,
+            "p99": 6738,
+            "max": 6870
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -843,
+              "headroom_min": -2774,
+              "headroom_mean": -966.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3253,
+              "headroom_min": 1322,
+              "headroom_mean": 3130.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7349,
+              "headroom_min": 5418,
+              "headroom_mean": 7226.0
+            }
+          }
+        },
+        "fixed_1sig_fndsa512": {
+          "dist": {
+            "min": 2089,
+            "p50": 2770,
+            "mean": 2893.0,
+            "p95": 3728,
+            "p99": 4569,
+            "max": 4701
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 6,
+              "breaks_pct": 3.0,
+              "headroom_p50": 1326,
+              "headroom_min": -605,
+              "headroom_mean": 1203.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5422,
+              "headroom_min": 3491,
+              "headroom_mean": 5299.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9518,
+              "headroom_min": 7587,
+              "headroom_mean": 9395.0
+            }
+          }
+        },
+        "fixed_2sig_ed25519": {
+          "dist": {
+            "min": 686,
+            "p50": 1367,
+            "mean": 1490.0,
+            "p95": 2325,
+            "p99": 3166,
+            "max": 3298
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2729,
+              "headroom_min": 798,
+              "headroom_mean": 2606.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6825,
+              "headroom_min": 4894,
+              "headroom_mean": 6702.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10921,
+              "headroom_min": 8990,
+              "headroom_mean": 10798.0
+            }
+          }
+        },
+        "fixed_2sig_mldsa44": {
+          "dist": {
+            "min": 8024,
+            "p50": 8705,
+            "mean": 8828.0,
+            "p95": 9663,
+            "p99": 10504,
+            "max": 10636
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4609,
+              "headroom_min": -6540,
+              "headroom_mean": -4732.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 194,
+              "breaks_pct": 97.0,
+              "headroom_p50": -513,
+              "headroom_min": -2444,
+              "headroom_mean": -636.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3583,
+              "headroom_min": 1652,
+              "headroom_mean": 3460.0
+            }
+          }
+        },
+        "fixed_2sig_fndsa512": {
+          "dist": {
+            "min": 3686,
+            "p50": 4367,
+            "mean": 4490.0,
+            "p95": 5325,
+            "p99": 6166,
+            "max": 6298
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 158,
+              "breaks_pct": 79.0,
+              "headroom_p50": -271,
+              "headroom_min": -2202,
+              "headroom_mean": -394.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3825,
+              "headroom_min": 1894,
+              "headroom_mean": 3702.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7921,
+              "headroom_min": 5990,
+              "headroom_mean": 7798.0
+            }
+          }
+        },
+        "fixed_3sig_ed25519": {
+          "dist": {
+            "min": 783,
+            "p50": 1464,
+            "mean": 1587.0,
+            "p95": 2422,
+            "p99": 3263,
+            "max": 3395
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2632,
+              "headroom_min": 701,
+              "headroom_mean": 2509.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6728,
+              "headroom_min": 4797,
+              "headroom_mean": 6605.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10824,
+              "headroom_min": 8893,
+              "headroom_mean": 10701.0
+            }
+          }
+        },
+        "fixed_3sig_mldsa44": {
+          "dist": {
+            "min": 11790,
+            "p50": 12471,
+            "mean": 12594.0,
+            "p95": 13429,
+            "p99": 14270,
+            "max": 14402
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8375,
+              "headroom_min": -10306,
+              "headroom_mean": -8498.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4279,
+              "headroom_min": -6210,
+              "headroom_mean": -4402.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 145,
+              "breaks_pct": 72.5,
+              "headroom_p50": -183,
+              "headroom_min": -2114,
+              "headroom_mean": -306.0
+            }
+          }
+        },
+        "fixed_3sig_fndsa512": {
+          "dist": {
+            "min": 5283,
+            "p50": 5964,
+            "mean": 6087.0,
+            "p95": 6922,
+            "p99": 7763,
+            "max": 7895
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1868,
+              "headroom_min": -3799,
+              "headroom_mean": -1991.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2228,
+              "headroom_min": 297,
+              "headroom_mean": 2105.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6324,
+              "headroom_min": 4393,
+              "headroom_mean": 6201.0
+            }
+          }
+        },
+        "fixed_4sig_ed25519": {
+          "dist": {
+            "min": 880,
+            "p50": 1561,
+            "mean": 1684.0,
+            "p95": 2519,
+            "p99": 3360,
+            "max": 3492
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2535,
+              "headroom_min": 604,
+              "headroom_mean": 2412.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6631,
+              "headroom_min": 4700,
+              "headroom_mean": 6508.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10727,
+              "headroom_min": 8796,
+              "headroom_mean": 10604.0
+            }
+          }
+        },
+        "fixed_4sig_mldsa44": {
+          "dist": {
+            "min": 15556,
+            "p50": 16237,
+            "mean": 16360.0,
+            "p95": 17195,
+            "p99": 18036,
+            "max": 18168
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -12141,
+              "headroom_min": -14072,
+              "headroom_mean": -12264.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8045,
+              "headroom_min": -9976,
+              "headroom_mean": -8168.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3949,
+              "headroom_min": -5880,
+              "headroom_mean": -4072.0
+            }
+          }
+        },
+        "fixed_4sig_fndsa512": {
+          "dist": {
+            "min": 6880,
+            "p50": 7561,
+            "mean": 7684.0,
+            "p95": 8519,
+            "p99": 9360,
+            "max": 9492
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3465,
+              "headroom_min": -5396,
+              "headroom_mean": -3588.0
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 27,
+              "breaks_pct": 13.5,
+              "headroom_p50": 631,
+              "headroom_min": -1300,
+              "headroom_mean": 508.0
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4727,
+              "headroom_min": 2796,
+              "headroom_mean": 4604.0
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "Kamino Lending",
+      "count": 200,
+      "multi_signer_count": 0,
+      "multi_signer_pct": 0.0,
+      "max_signers": 1,
+      "scenarios": {
+        "scen_a_ed25519": {
+          "dist": {
+            "min": 436,
+            "p50": 2408,
+            "mean": 2368.5,
+            "p95": 2639,
+            "p99": 2738,
+            "max": 2738
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1688,
+              "headroom_min": 1358,
+              "headroom_mean": 1727.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5784,
+              "headroom_min": 5454,
+              "headroom_mean": 5823.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9880,
+              "headroom_min": 9550,
+              "headroom_mean": 9919.5
+            }
+          }
+        },
+        "scen_a_mldsa44": {
+          "dist": {
+            "min": 4105,
+            "p50": 6077,
+            "mean": 6037.5,
+            "p95": 6308,
+            "p99": 6407,
+            "max": 6407
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1981,
+              "headroom_min": -2311,
+              "headroom_mean": -1941.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2115,
+              "headroom_min": 1785,
+              "headroom_mean": 2154.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6211,
+              "headroom_min": 5881,
+              "headroom_mean": 6250.5
+            }
+          }
+        },
+        "scen_a_fndsa512": {
+          "dist": {
+            "min": 1936,
+            "p50": 3908,
+            "mean": 3868.5,
+            "p95": 4139,
+            "p99": 4238,
+            "max": 4238
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 45,
+              "breaks_pct": 22.5,
+              "headroom_p50": 188,
+              "headroom_min": -142,
+              "headroom_mean": 227.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4284,
+              "headroom_min": 3954,
+              "headroom_mean": 4323.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8380,
+              "headroom_min": 8050,
+              "headroom_mean": 8419.5
+            }
+          }
+        },
+        "scen_b_ed25519": {
+          "dist": {
+            "min": 436,
+            "p50": 2408,
+            "mean": 2368.5,
+            "p95": 2639,
+            "p99": 2738,
+            "max": 2738
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1688,
+              "headroom_min": 1358,
+              "headroom_mean": 1727.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5784,
+              "headroom_min": 5454,
+              "headroom_mean": 5823.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9880,
+              "headroom_min": 9550,
+              "headroom_mean": 9919.5
+            }
+          }
+        },
+        "scen_b_mldsa44": {
+          "dist": {
+            "min": 4105,
+            "p50": 6077,
+            "mean": 6037.5,
+            "p95": 6308,
+            "p99": 6407,
+            "max": 6407
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1981,
+              "headroom_min": -2311,
+              "headroom_mean": -1941.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2115,
+              "headroom_min": 1785,
+              "headroom_mean": 2154.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6211,
+              "headroom_min": 5881,
+              "headroom_mean": 6250.5
+            }
+          }
+        },
+        "scen_b_fndsa512": {
+          "dist": {
+            "min": 1936,
+            "p50": 3908,
+            "mean": 3868.5,
+            "p95": 4139,
+            "p99": 4238,
+            "max": 4238
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 45,
+              "breaks_pct": 22.5,
+              "headroom_p50": 188,
+              "headroom_min": -142,
+              "headroom_mean": 227.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4284,
+              "headroom_min": 3954,
+              "headroom_mean": 4323.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8380,
+              "headroom_min": 8050,
+              "headroom_mean": 8419.5
+            }
+          }
+        },
+        "scen_c_plus1_ed25519": {
+          "dist": {
+            "min": 533,
+            "p50": 2505,
+            "mean": 2465.5,
+            "p95": 2736,
+            "p99": 2835,
+            "max": 2835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1591,
+              "headroom_min": 1261,
+              "headroom_mean": 1630.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5687,
+              "headroom_min": 5357,
+              "headroom_mean": 5726.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9783,
+              "headroom_min": 9453,
+              "headroom_mean": 9822.5
+            }
+          }
+        },
+        "scen_c_plus1_mldsa44": {
+          "dist": {
+            "min": 7871,
+            "p50": 9843,
+            "mean": 9803.5,
+            "p95": 10074,
+            "p99": 10173,
+            "max": 10173
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -5747,
+              "headroom_min": -6077,
+              "headroom_mean": -5707.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 199,
+              "breaks_pct": 99.5,
+              "headroom_p50": -1651,
+              "headroom_min": -1981,
+              "headroom_mean": -1611.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2445,
+              "headroom_min": 2115,
+              "headroom_mean": 2484.5
+            }
+          }
+        },
+        "scen_c_plus1_fndsa512": {
+          "dist": {
+            "min": 3533,
+            "p50": 5505,
+            "mean": 5465.5,
+            "p95": 5736,
+            "p99": 5835,
+            "max": 5835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 199,
+              "breaks_pct": 99.5,
+              "headroom_p50": -1409,
+              "headroom_min": -1739,
+              "headroom_mean": -1369.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2687,
+              "headroom_min": 2357,
+              "headroom_mean": 2726.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6783,
+              "headroom_min": 6453,
+              "headroom_mean": 6822.5
+            }
+          }
+        },
+        "scen_c_plus2_ed25519": {
+          "dist": {
+            "min": 630,
+            "p50": 2602,
+            "mean": 2562.5,
+            "p95": 2833,
+            "p99": 2932,
+            "max": 2932
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1494,
+              "headroom_min": 1164,
+              "headroom_mean": 1533.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5590,
+              "headroom_min": 5260,
+              "headroom_mean": 5629.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9686,
+              "headroom_min": 9356,
+              "headroom_mean": 9725.5
+            }
+          }
+        },
+        "scen_c_plus2_mldsa44": {
+          "dist": {
+            "min": 11637,
+            "p50": 13609,
+            "mean": 13569.5,
+            "p95": 13840,
+            "p99": 13939,
+            "max": 13939
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -9513,
+              "headroom_min": -9843,
+              "headroom_mean": -9473.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -5417,
+              "headroom_min": -5747,
+              "headroom_mean": -5377.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 199,
+              "breaks_pct": 99.5,
+              "headroom_p50": -1321,
+              "headroom_min": -1651,
+              "headroom_mean": -1281.5
+            }
+          }
+        },
+        "scen_c_plus2_fndsa512": {
+          "dist": {
+            "min": 5130,
+            "p50": 7102,
+            "mean": 7062.5,
+            "p95": 7333,
+            "p99": 7432,
+            "max": 7432
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3006,
+              "headroom_min": -3336,
+              "headroom_mean": -2966.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1090,
+              "headroom_min": 760,
+              "headroom_mean": 1129.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5186,
+              "headroom_min": 4856,
+              "headroom_mean": 5225.5
+            }
+          }
+        },
+        "fixed_1sig_ed25519": {
+          "dist": {
+            "min": 436,
+            "p50": 2408,
+            "mean": 2368.5,
+            "p95": 2639,
+            "p99": 2738,
+            "max": 2738
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1688,
+              "headroom_min": 1358,
+              "headroom_mean": 1727.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5784,
+              "headroom_min": 5454,
+              "headroom_mean": 5823.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9880,
+              "headroom_min": 9550,
+              "headroom_mean": 9919.5
+            }
+          }
+        },
+        "fixed_1sig_mldsa44": {
+          "dist": {
+            "min": 4105,
+            "p50": 6077,
+            "mean": 6037.5,
+            "p95": 6308,
+            "p99": 6407,
+            "max": 6407
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1981,
+              "headroom_min": -2311,
+              "headroom_mean": -1941.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2115,
+              "headroom_min": 1785,
+              "headroom_mean": 2154.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6211,
+              "headroom_min": 5881,
+              "headroom_mean": 6250.5
+            }
+          }
+        },
+        "fixed_1sig_fndsa512": {
+          "dist": {
+            "min": 1936,
+            "p50": 3908,
+            "mean": 3868.5,
+            "p95": 4139,
+            "p99": 4238,
+            "max": 4238
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 45,
+              "breaks_pct": 22.5,
+              "headroom_p50": 188,
+              "headroom_min": -142,
+              "headroom_mean": 227.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4284,
+              "headroom_min": 3954,
+              "headroom_mean": 4323.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8380,
+              "headroom_min": 8050,
+              "headroom_mean": 8419.5
+            }
+          }
+        },
+        "fixed_2sig_ed25519": {
+          "dist": {
+            "min": 533,
+            "p50": 2505,
+            "mean": 2465.5,
+            "p95": 2736,
+            "p99": 2835,
+            "max": 2835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1591,
+              "headroom_min": 1261,
+              "headroom_mean": 1630.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5687,
+              "headroom_min": 5357,
+              "headroom_mean": 5726.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9783,
+              "headroom_min": 9453,
+              "headroom_mean": 9822.5
+            }
+          }
+        },
+        "fixed_2sig_mldsa44": {
+          "dist": {
+            "min": 7871,
+            "p50": 9843,
+            "mean": 9803.5,
+            "p95": 10074,
+            "p99": 10173,
+            "max": 10173
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -5747,
+              "headroom_min": -6077,
+              "headroom_mean": -5707.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 199,
+              "breaks_pct": 99.5,
+              "headroom_p50": -1651,
+              "headroom_min": -1981,
+              "headroom_mean": -1611.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2445,
+              "headroom_min": 2115,
+              "headroom_mean": 2484.5
+            }
+          }
+        },
+        "fixed_2sig_fndsa512": {
+          "dist": {
+            "min": 3533,
+            "p50": 5505,
+            "mean": 5465.5,
+            "p95": 5736,
+            "p99": 5835,
+            "max": 5835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 199,
+              "breaks_pct": 99.5,
+              "headroom_p50": -1409,
+              "headroom_min": -1739,
+              "headroom_mean": -1369.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2687,
+              "headroom_min": 2357,
+              "headroom_mean": 2726.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6783,
+              "headroom_min": 6453,
+              "headroom_mean": 6822.5
+            }
+          }
+        },
+        "fixed_3sig_ed25519": {
+          "dist": {
+            "min": 630,
+            "p50": 2602,
+            "mean": 2562.5,
+            "p95": 2833,
+            "p99": 2932,
+            "max": 2932
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1494,
+              "headroom_min": 1164,
+              "headroom_mean": 1533.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5590,
+              "headroom_min": 5260,
+              "headroom_mean": 5629.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9686,
+              "headroom_min": 9356,
+              "headroom_mean": 9725.5
+            }
+          }
+        },
+        "fixed_3sig_mldsa44": {
+          "dist": {
+            "min": 11637,
+            "p50": 13609,
+            "mean": 13569.5,
+            "p95": 13840,
+            "p99": 13939,
+            "max": 13939
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -9513,
+              "headroom_min": -9843,
+              "headroom_mean": -9473.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -5417,
+              "headroom_min": -5747,
+              "headroom_mean": -5377.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 199,
+              "breaks_pct": 99.5,
+              "headroom_p50": -1321,
+              "headroom_min": -1651,
+              "headroom_mean": -1281.5
+            }
+          }
+        },
+        "fixed_3sig_fndsa512": {
+          "dist": {
+            "min": 5130,
+            "p50": 7102,
+            "mean": 7062.5,
+            "p95": 7333,
+            "p99": 7432,
+            "max": 7432
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3006,
+              "headroom_min": -3336,
+              "headroom_mean": -2966.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1090,
+              "headroom_min": 760,
+              "headroom_mean": 1129.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5186,
+              "headroom_min": 4856,
+              "headroom_mean": 5225.5
+            }
+          }
+        },
+        "fixed_4sig_ed25519": {
+          "dist": {
+            "min": 727,
+            "p50": 2699,
+            "mean": 2659.5,
+            "p95": 2930,
+            "p99": 3029,
+            "max": 3029
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1397,
+              "headroom_min": 1067,
+              "headroom_mean": 1436.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5493,
+              "headroom_min": 5163,
+              "headroom_mean": 5532.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9589,
+              "headroom_min": 9259,
+              "headroom_mean": 9628.5
+            }
+          }
+        },
+        "fixed_4sig_mldsa44": {
+          "dist": {
+            "min": 15403,
+            "p50": 17375,
+            "mean": 17335.5,
+            "p95": 17606,
+            "p99": 17705,
+            "max": 17705
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -13279,
+              "headroom_min": -13609,
+              "headroom_mean": -13239.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -9183,
+              "headroom_min": -9513,
+              "headroom_mean": -9143.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -5087,
+              "headroom_min": -5417,
+              "headroom_mean": -5047.5
+            }
+          }
+        },
+        "fixed_4sig_fndsa512": {
+          "dist": {
+            "min": 6727,
+            "p50": 8699,
+            "mean": 8659.5,
+            "p95": 8930,
+            "p99": 9029,
+            "max": 9029
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4603,
+              "headroom_min": -4933,
+              "headroom_mean": -4563.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 187,
+              "breaks_pct": 93.5,
+              "headroom_p50": -507,
+              "headroom_min": -837,
+              "headroom_mean": -467.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3589,
+              "headroom_min": 3259,
+              "headroom_mean": 3628.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "Drift v2",
+      "count": 200,
+      "multi_signer_count": 16,
+      "multi_signer_pct": 8.0,
+      "max_signers": 2,
+      "scenarios": {
+        "scen_a_ed25519": {
+          "dist": {
+            "min": 478,
+            "p50": 1316,
+            "mean": 1492.3,
+            "p95": 2172,
+            "p99": 2286,
+            "max": 2300
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2780,
+              "headroom_min": 1796,
+              "headroom_mean": 2603.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6876,
+              "headroom_min": 5892,
+              "headroom_mean": 6699.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10972,
+              "headroom_min": 9988,
+              "headroom_mean": 10795.7
+            }
+          }
+        },
+        "scen_a_mldsa44": {
+          "dist": {
+            "min": 4147,
+            "p50": 4985,
+            "mean": 5161.3,
+            "p95": 5841,
+            "p99": 5955,
+            "max": 5969
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -889,
+              "headroom_min": -1873,
+              "headroom_mean": -1065.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3207,
+              "headroom_min": 2223,
+              "headroom_mean": 3030.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7303,
+              "headroom_min": 6319,
+              "headroom_mean": 7126.7
+            }
+          }
+        },
+        "scen_a_fndsa512": {
+          "dist": {
+            "min": 1978,
+            "p50": 2816,
+            "mean": 2992.3,
+            "p95": 3672,
+            "p99": 3786,
+            "max": 3800
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1280,
+              "headroom_min": 296,
+              "headroom_mean": 1103.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5376,
+              "headroom_min": 4392,
+              "headroom_mean": 5199.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9472,
+              "headroom_min": 8488,
+              "headroom_mean": 9295.7
+            }
+          }
+        },
+        "scen_b_ed25519": {
+          "dist": {
+            "min": 478,
+            "p50": 1316,
+            "mean": 1492.3,
+            "p95": 2172,
+            "p99": 2286,
+            "max": 2300
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2780,
+              "headroom_min": 1796,
+              "headroom_mean": 2603.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6876,
+              "headroom_min": 5892,
+              "headroom_mean": 6699.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10972,
+              "headroom_min": 9988,
+              "headroom_mean": 10795.7
+            }
+          }
+        },
+        "scen_b_mldsa44": {
+          "dist": {
+            "min": 4985,
+            "p50": 4985,
+            "mean": 5454.8,
+            "p95": 7816,
+            "p99": 7816,
+            "max": 7816
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -889,
+              "headroom_min": -3720,
+              "headroom_mean": -1358.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3207,
+              "headroom_min": 376,
+              "headroom_mean": 2737.2
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7303,
+              "headroom_min": 4472,
+              "headroom_mean": 6833.2
+            }
+          }
+        },
+        "scen_b_fndsa512": {
+          "dist": {
+            "min": 2816,
+            "p50": 2816,
+            "mean": 3112.3,
+            "p95": 3672,
+            "p99": 3786,
+            "max": 3800
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1280,
+              "headroom_min": 296,
+              "headroom_mean": 983.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5376,
+              "headroom_min": 4392,
+              "headroom_mean": 5079.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9472,
+              "headroom_min": 8488,
+              "headroom_mean": 9175.7
+            }
+          }
+        },
+        "scen_c_plus1_ed25519": {
+          "dist": {
+            "min": 575,
+            "p50": 1413,
+            "mean": 1589.3,
+            "p95": 2269,
+            "p99": 2383,
+            "max": 2397
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2683,
+              "headroom_min": 1699,
+              "headroom_mean": 2506.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6779,
+              "headroom_min": 5795,
+              "headroom_mean": 6602.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10875,
+              "headroom_min": 9891,
+              "headroom_mean": 10698.7
+            }
+          }
+        },
+        "scen_c_plus1_mldsa44": {
+          "dist": {
+            "min": 8751,
+            "p50": 8751,
+            "mean": 9220.8,
+            "p95": 11582,
+            "p99": 11582,
+            "max": 11582
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4655,
+              "headroom_min": -7486,
+              "headroom_mean": -5124.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -559,
+              "headroom_min": -3390,
+              "headroom_mean": -1028.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3537,
+              "headroom_min": 706,
+              "headroom_mean": 3067.2
+            }
+          }
+        },
+        "scen_c_plus1_fndsa512": {
+          "dist": {
+            "min": 4413,
+            "p50": 4413,
+            "mean": 4709.3,
+            "p95": 5269,
+            "p99": 5383,
+            "max": 5397
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -317,
+              "headroom_min": -1301,
+              "headroom_mean": -613.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3779,
+              "headroom_min": 2795,
+              "headroom_mean": 3482.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7875,
+              "headroom_min": 6891,
+              "headroom_mean": 7578.7
+            }
+          }
+        },
+        "scen_c_plus2_ed25519": {
+          "dist": {
+            "min": 672,
+            "p50": 1510,
+            "mean": 1686.3,
+            "p95": 2366,
+            "p99": 2480,
+            "max": 2494
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2586,
+              "headroom_min": 1602,
+              "headroom_mean": 2409.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6682,
+              "headroom_min": 5698,
+              "headroom_mean": 6505.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10778,
+              "headroom_min": 9794,
+              "headroom_mean": 10601.7
+            }
+          }
+        },
+        "scen_c_plus2_mldsa44": {
+          "dist": {
+            "min": 12517,
+            "p50": 12517,
+            "mean": 12986.8,
+            "p95": 15348,
+            "p99": 15348,
+            "max": 15348
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8421,
+              "headroom_min": -11252,
+              "headroom_mean": -8890.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4325,
+              "headroom_min": -7156,
+              "headroom_mean": -4794.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -229,
+              "headroom_min": -3060,
+              "headroom_mean": -698.8
+            }
+          }
+        },
+        "scen_c_plus2_fndsa512": {
+          "dist": {
+            "min": 6010,
+            "p50": 6010,
+            "mean": 6306.3,
+            "p95": 6866,
+            "p99": 6980,
+            "max": 6994
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1914,
+              "headroom_min": -2898,
+              "headroom_mean": -2210.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2182,
+              "headroom_min": 1198,
+              "headroom_mean": 1885.7
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6278,
+              "headroom_min": 5294,
+              "headroom_mean": 5981.7
+            }
+          }
+        },
+        "fixed_1sig_ed25519": {
+          "dist": {
+            "min": 381,
+            "p50": 1316,
+            "mean": 1484.5,
+            "p95": 2172,
+            "p99": 2286,
+            "max": 2300
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2780,
+              "headroom_min": 1796,
+              "headroom_mean": 2611.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6876,
+              "headroom_min": 5892,
+              "headroom_mean": 6707.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10972,
+              "headroom_min": 9988,
+              "headroom_mean": 10803.5
+            }
+          }
+        },
+        "fixed_1sig_mldsa44": {
+          "dist": {
+            "min": 4050,
+            "p50": 4985,
+            "mean": 5153.5,
+            "p95": 5841,
+            "p99": 5955,
+            "max": 5969
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 184,
+              "breaks_pct": 92.0,
+              "headroom_p50": -889,
+              "headroom_min": -1873,
+              "headroom_mean": -1057.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3207,
+              "headroom_min": 2223,
+              "headroom_mean": 3038.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7303,
+              "headroom_min": 6319,
+              "headroom_mean": 7134.5
+            }
+          }
+        },
+        "fixed_1sig_fndsa512": {
+          "dist": {
+            "min": 1881,
+            "p50": 2816,
+            "mean": 2984.5,
+            "p95": 3672,
+            "p99": 3786,
+            "max": 3800
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1280,
+              "headroom_min": 296,
+              "headroom_mean": 1111.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5376,
+              "headroom_min": 4392,
+              "headroom_mean": 5207.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9472,
+              "headroom_min": 8488,
+              "headroom_mean": 9303.5
+            }
+          }
+        },
+        "fixed_2sig_ed25519": {
+          "dist": {
+            "min": 478,
+            "p50": 1413,
+            "mean": 1581.5,
+            "p95": 2269,
+            "p99": 2383,
+            "max": 2397
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2683,
+              "headroom_min": 1699,
+              "headroom_mean": 2514.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6779,
+              "headroom_min": 5795,
+              "headroom_mean": 6610.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10875,
+              "headroom_min": 9891,
+              "headroom_mean": 10706.5
+            }
+          }
+        },
+        "fixed_2sig_mldsa44": {
+          "dist": {
+            "min": 7816,
+            "p50": 8751,
+            "mean": 8919.5,
+            "p95": 9607,
+            "p99": 9721,
+            "max": 9735
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4655,
+              "headroom_min": -5639,
+              "headroom_mean": -4823.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 184,
+              "breaks_pct": 92.0,
+              "headroom_p50": -559,
+              "headroom_min": -1543,
+              "headroom_mean": -727.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3537,
+              "headroom_min": 2553,
+              "headroom_mean": 3368.5
+            }
+          }
+        },
+        "fixed_2sig_fndsa512": {
+          "dist": {
+            "min": 3478,
+            "p50": 4413,
+            "mean": 4581.5,
+            "p95": 5269,
+            "p99": 5383,
+            "max": 5397
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 184,
+              "breaks_pct": 92.0,
+              "headroom_p50": -317,
+              "headroom_min": -1301,
+              "headroom_mean": -485.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3779,
+              "headroom_min": 2795,
+              "headroom_mean": 3610.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7875,
+              "headroom_min": 6891,
+              "headroom_mean": 7706.5
+            }
+          }
+        },
+        "fixed_3sig_ed25519": {
+          "dist": {
+            "min": 575,
+            "p50": 1510,
+            "mean": 1678.5,
+            "p95": 2366,
+            "p99": 2480,
+            "max": 2494
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2586,
+              "headroom_min": 1602,
+              "headroom_mean": 2417.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6682,
+              "headroom_min": 5698,
+              "headroom_mean": 6513.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10778,
+              "headroom_min": 9794,
+              "headroom_mean": 10609.5
+            }
+          }
+        },
+        "fixed_3sig_mldsa44": {
+          "dist": {
+            "min": 11582,
+            "p50": 12517,
+            "mean": 12685.5,
+            "p95": 13373,
+            "p99": 13487,
+            "max": 13501
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8421,
+              "headroom_min": -9405,
+              "headroom_mean": -8589.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4325,
+              "headroom_min": -5309,
+              "headroom_mean": -4493.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 184,
+              "breaks_pct": 92.0,
+              "headroom_p50": -229,
+              "headroom_min": -1213,
+              "headroom_mean": -397.5
+            }
+          }
+        },
+        "fixed_3sig_fndsa512": {
+          "dist": {
+            "min": 5075,
+            "p50": 6010,
+            "mean": 6178.5,
+            "p95": 6866,
+            "p99": 6980,
+            "max": 6994
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1914,
+              "headroom_min": -2898,
+              "headroom_mean": -2082.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2182,
+              "headroom_min": 1198,
+              "headroom_mean": 2013.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6278,
+              "headroom_min": 5294,
+              "headroom_mean": 6109.5
+            }
+          }
+        },
+        "fixed_4sig_ed25519": {
+          "dist": {
+            "min": 672,
+            "p50": 1607,
+            "mean": 1775.5,
+            "p95": 2463,
+            "p99": 2577,
+            "max": 2591
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2489,
+              "headroom_min": 1505,
+              "headroom_mean": 2320.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6585,
+              "headroom_min": 5601,
+              "headroom_mean": 6416.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10681,
+              "headroom_min": 9697,
+              "headroom_mean": 10512.5
+            }
+          }
+        },
+        "fixed_4sig_mldsa44": {
+          "dist": {
+            "min": 15348,
+            "p50": 16283,
+            "mean": 16451.5,
+            "p95": 17139,
+            "p99": 17253,
+            "max": 17267
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -12187,
+              "headroom_min": -13171,
+              "headroom_mean": -12355.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8091,
+              "headroom_min": -9075,
+              "headroom_mean": -8259.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3995,
+              "headroom_min": -4979,
+              "headroom_mean": -4163.5
+            }
+          }
+        },
+        "fixed_4sig_fndsa512": {
+          "dist": {
+            "min": 6672,
+            "p50": 7607,
+            "mean": 7775.5,
+            "p95": 8463,
+            "p99": 8577,
+            "max": 8591
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3511,
+              "headroom_min": -4495,
+              "headroom_mean": -3679.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 27,
+              "breaks_pct": 13.5,
+              "headroom_p50": 585,
+              "headroom_min": -399,
+              "headroom_mean": 416.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4681,
+              "headroom_min": 3697,
+              "headroom_mean": 4512.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "Raydium AMM/CLMM",
+      "count": 200,
+      "multi_signer_count": 52,
+      "multi_signer_pct": 26.0,
+      "max_signers": 2,
+      "scenarios": {
+        "scen_a_ed25519": {
+          "dist": {
+            "min": 532,
+            "p50": 1462,
+            "mean": 1420.7,
+            "p95": 2639,
+            "p99": 2639,
+            "max": 2738
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2634,
+              "headroom_min": 1358,
+              "headroom_mean": 2675.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6730,
+              "headroom_min": 5454,
+              "headroom_mean": 6771.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10826,
+              "headroom_min": 9550,
+              "headroom_mean": 10867.3
+            }
+          }
+        },
+        "scen_a_mldsa44": {
+          "dist": {
+            "min": 4201,
+            "p50": 5131,
+            "mean": 5089.7,
+            "p95": 6308,
+            "p99": 6308,
+            "max": 6407
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1035,
+              "headroom_min": -2311,
+              "headroom_mean": -993.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3061,
+              "headroom_min": 1785,
+              "headroom_mean": 3102.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7157,
+              "headroom_min": 5881,
+              "headroom_mean": 7198.3
+            }
+          }
+        },
+        "scen_a_fndsa512": {
+          "dist": {
+            "min": 2032,
+            "p50": 2962,
+            "mean": 2920.7,
+            "p95": 4139,
+            "p99": 4139,
+            "max": 4238
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 12,
+              "breaks_pct": 6.0,
+              "headroom_p50": 1134,
+              "headroom_min": -142,
+              "headroom_mean": 1175.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5230,
+              "headroom_min": 3954,
+              "headroom_mean": 5271.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9326,
+              "headroom_min": 8050,
+              "headroom_mean": 9367.3
+            }
+          }
+        },
+        "scen_b_ed25519": {
+          "dist": {
+            "min": 532,
+            "p50": 1462,
+            "mean": 1420.7,
+            "p95": 2639,
+            "p99": 2639,
+            "max": 2738
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2634,
+              "headroom_min": 1358,
+              "headroom_mean": 2675.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6730,
+              "headroom_min": 5454,
+              "headroom_mean": 6771.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10826,
+              "headroom_min": 9550,
+              "headroom_mean": 10867.3
+            }
+          }
+        },
+        "scen_b_mldsa44": {
+          "dist": {
+            "min": 4201,
+            "p50": 5134,
+            "mean": 6043.6,
+            "p95": 9310,
+            "p99": 9812,
+            "max": 9888
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1038,
+              "headroom_min": -5792,
+              "headroom_mean": -1947.6
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 52,
+              "breaks_pct": 26.0,
+              "headroom_p50": 3057,
+              "headroom_min": -1696,
+              "headroom_mean": 2148.4
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7153,
+              "headroom_min": 2400,
+              "headroom_mean": 6244.4
+            }
+          }
+        },
+        "scen_b_fndsa512": {
+          "dist": {
+            "min": 2032,
+            "p50": 2965,
+            "mean": 3310.7,
+            "p95": 4972,
+            "p99": 5474,
+            "max": 5550
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 62,
+              "breaks_pct": 31.0,
+              "headroom_p50": 1130,
+              "headroom_min": -1454,
+              "headroom_mean": 785.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5226,
+              "headroom_min": 2642,
+              "headroom_mean": 4881.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9322,
+              "headroom_min": 6738,
+              "headroom_mean": 8977.3
+            }
+          }
+        },
+        "scen_c_plus1_ed25519": {
+          "dist": {
+            "min": 629,
+            "p50": 1559,
+            "mean": 1517.7,
+            "p95": 2736,
+            "p99": 2736,
+            "max": 2835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2537,
+              "headroom_min": 1261,
+              "headroom_mean": 2578.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6633,
+              "headroom_min": 5357,
+              "headroom_mean": 6674.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10729,
+              "headroom_min": 9453,
+              "headroom_mean": 10770.3
+            }
+          }
+        },
+        "scen_c_plus1_mldsa44": {
+          "dist": {
+            "min": 7967,
+            "p50": 8900,
+            "mean": 9809.6,
+            "p95": 13076,
+            "p99": 13578,
+            "max": 13654
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4804,
+              "headroom_min": -9558,
+              "headroom_mean": -5713.6
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 168,
+              "breaks_pct": 84.0,
+              "headroom_p50": -708,
+              "headroom_min": -5462,
+              "headroom_mean": -1617.6
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 50,
+              "breaks_pct": 25.0,
+              "headroom_p50": 3387,
+              "headroom_min": -1366,
+              "headroom_mean": 2478.4
+            }
+          }
+        },
+        "scen_c_plus1_fndsa512": {
+          "dist": {
+            "min": 3629,
+            "p50": 4562,
+            "mean": 4907.7,
+            "p95": 6569,
+            "p99": 7071,
+            "max": 7147
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 134,
+              "breaks_pct": 67.0,
+              "headroom_p50": -466,
+              "headroom_min": -3051,
+              "headroom_mean": -811.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3629,
+              "headroom_min": 1045,
+              "headroom_mean": 3284.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7725,
+              "headroom_min": 5141,
+              "headroom_mean": 7380.3
+            }
+          }
+        },
+        "scen_c_plus2_ed25519": {
+          "dist": {
+            "min": 726,
+            "p50": 1656,
+            "mean": 1614.7,
+            "p95": 2833,
+            "p99": 2833,
+            "max": 2932
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2440,
+              "headroom_min": 1164,
+              "headroom_mean": 2481.3
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6536,
+              "headroom_min": 5260,
+              "headroom_mean": 6577.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10632,
+              "headroom_min": 9356,
+              "headroom_mean": 10673.3
+            }
+          }
+        },
+        "scen_c_plus2_mldsa44": {
+          "dist": {
+            "min": 11733,
+            "p50": 12666,
+            "mean": 13575.6,
+            "p95": 16842,
+            "p99": 17344,
+            "max": 17420
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8570,
+              "headroom_min": -13324,
+              "headroom_mean": -9479.6
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4474,
+              "headroom_min": -9228,
+              "headroom_mean": -5383.6
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 131,
+              "breaks_pct": 65.5,
+              "headroom_p50": -378,
+              "headroom_min": -5132,
+              "headroom_mean": -1287.6
+            }
+          }
+        },
+        "scen_c_plus2_fndsa512": {
+          "dist": {
+            "min": 5226,
+            "p50": 6159,
+            "mean": 6504.7,
+            "p95": 8166,
+            "p99": 8668,
+            "max": 8744
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -2063,
+              "headroom_min": -4648,
+              "headroom_mean": -2408.7
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 9,
+              "breaks_pct": 4.5,
+              "headroom_p50": 2032,
+              "headroom_min": -552,
+              "headroom_mean": 1687.3
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6128,
+              "headroom_min": 3544,
+              "headroom_mean": 5783.3
+            }
+          }
+        },
+        "fixed_1sig_ed25519": {
+          "dist": {
+            "min": 532,
+            "p50": 1462,
+            "mean": 1395.5,
+            "p95": 2639,
+            "p99": 2639,
+            "max": 2738
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2634,
+              "headroom_min": 1358,
+              "headroom_mean": 2700.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6730,
+              "headroom_min": 5454,
+              "headroom_mean": 6796.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10826,
+              "headroom_min": 9550,
+              "headroom_mean": 10892.5
+            }
+          }
+        },
+        "fixed_1sig_mldsa44": {
+          "dist": {
+            "min": 4201,
+            "p50": 5131,
+            "mean": 5064.5,
+            "p95": 6308,
+            "p99": 6308,
+            "max": 6407
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1035,
+              "headroom_min": -2311,
+              "headroom_mean": -968.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3061,
+              "headroom_min": 1785,
+              "headroom_mean": 3127.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7157,
+              "headroom_min": 5881,
+              "headroom_mean": 7223.5
+            }
+          }
+        },
+        "fixed_1sig_fndsa512": {
+          "dist": {
+            "min": 2032,
+            "p50": 2962,
+            "mean": 2895.5,
+            "p95": 4139,
+            "p99": 4139,
+            "max": 4238
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 12,
+              "breaks_pct": 6.0,
+              "headroom_p50": 1134,
+              "headroom_min": -142,
+              "headroom_mean": 1200.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5230,
+              "headroom_min": 3954,
+              "headroom_mean": 5296.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 9326,
+              "headroom_min": 8050,
+              "headroom_mean": 9392.5
+            }
+          }
+        },
+        "fixed_2sig_ed25519": {
+          "dist": {
+            "min": 629,
+            "p50": 1559,
+            "mean": 1492.5,
+            "p95": 2736,
+            "p99": 2736,
+            "max": 2835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2537,
+              "headroom_min": 1261,
+              "headroom_mean": 2603.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6633,
+              "headroom_min": 5357,
+              "headroom_mean": 6699.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10729,
+              "headroom_min": 9453,
+              "headroom_mean": 10795.5
+            }
+          }
+        },
+        "fixed_2sig_mldsa44": {
+          "dist": {
+            "min": 7967,
+            "p50": 8897,
+            "mean": 8830.5,
+            "p95": 10074,
+            "p99": 10074,
+            "max": 10173
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4801,
+              "headroom_min": -6077,
+              "headroom_mean": -4734.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 168,
+              "breaks_pct": 84.0,
+              "headroom_p50": -705,
+              "headroom_min": -1981,
+              "headroom_mean": -638.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3391,
+              "headroom_min": 2115,
+              "headroom_mean": 3457.5
+            }
+          }
+        },
+        "fixed_2sig_fndsa512": {
+          "dist": {
+            "min": 3629,
+            "p50": 4559,
+            "mean": 4492.5,
+            "p95": 5736,
+            "p99": 5736,
+            "max": 5835
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 132,
+              "breaks_pct": 66.0,
+              "headroom_p50": -463,
+              "headroom_min": -1739,
+              "headroom_mean": -396.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3633,
+              "headroom_min": 2357,
+              "headroom_mean": 3699.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7729,
+              "headroom_min": 6453,
+              "headroom_mean": 7795.5
+            }
+          }
+        },
+        "fixed_3sig_ed25519": {
+          "dist": {
+            "min": 726,
+            "p50": 1656,
+            "mean": 1589.5,
+            "p95": 2833,
+            "p99": 2833,
+            "max": 2932
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2440,
+              "headroom_min": 1164,
+              "headroom_mean": 2506.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6536,
+              "headroom_min": 5260,
+              "headroom_mean": 6602.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10632,
+              "headroom_min": 9356,
+              "headroom_mean": 10698.5
+            }
+          }
+        },
+        "fixed_3sig_mldsa44": {
+          "dist": {
+            "min": 11733,
+            "p50": 12663,
+            "mean": 12596.5,
+            "p95": 13840,
+            "p99": 13840,
+            "max": 13939
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8567,
+              "headroom_min": -9843,
+              "headroom_mean": -8500.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4471,
+              "headroom_min": -5747,
+              "headroom_mean": -4404.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 129,
+              "breaks_pct": 64.5,
+              "headroom_p50": -375,
+              "headroom_min": -1651,
+              "headroom_mean": -308.5
+            }
+          }
+        },
+        "fixed_3sig_fndsa512": {
+          "dist": {
+            "min": 5226,
+            "p50": 6156,
+            "mean": 6089.5,
+            "p95": 7333,
+            "p99": 7333,
+            "max": 7432
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -2060,
+              "headroom_min": -3336,
+              "headroom_mean": -1993.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2036,
+              "headroom_min": 760,
+              "headroom_mean": 2102.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6132,
+              "headroom_min": 4856,
+              "headroom_mean": 6198.5
+            }
+          }
+        },
+        "fixed_4sig_ed25519": {
+          "dist": {
+            "min": 823,
+            "p50": 1753,
+            "mean": 1686.5,
+            "p95": 2930,
+            "p99": 2930,
+            "max": 3029
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2343,
+              "headroom_min": 1067,
+              "headroom_mean": 2409.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6439,
+              "headroom_min": 5163,
+              "headroom_mean": 6505.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10535,
+              "headroom_min": 9259,
+              "headroom_mean": 10601.5
+            }
+          }
+        },
+        "fixed_4sig_mldsa44": {
+          "dist": {
+            "min": 15499,
+            "p50": 16429,
+            "mean": 16362.5,
+            "p95": 17606,
+            "p99": 17606,
+            "max": 17705
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -12333,
+              "headroom_min": -13609,
+              "headroom_mean": -12266.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -8237,
+              "headroom_min": -9513,
+              "headroom_mean": -8170.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -4141,
+              "headroom_min": -5417,
+              "headroom_mean": -4074.5
+            }
+          }
+        },
+        "fixed_4sig_fndsa512": {
+          "dist": {
+            "min": 6823,
+            "p50": 7753,
+            "mean": 7686.5,
+            "p95": 8930,
+            "p99": 8930,
+            "max": 9029
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3657,
+              "headroom_min": -4933,
+              "headroom_mean": -3590.5
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 30,
+              "breaks_pct": 15.0,
+              "headroom_p50": 439,
+              "headroom_min": -837,
+              "headroom_mean": 505.5
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4535,
+              "headroom_min": 3259,
+              "headroom_mean": 4601.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "group": "Squads v4",
+      "count": 200,
+      "multi_signer_count": 17,
+      "multi_signer_pct": 8.5,
+      "max_signers": 3,
+      "scenarios": {
+        "scen_a_ed25519": {
+          "dist": {
+            "min": 259,
+            "p50": 489,
+            "mean": 520.9,
+            "p95": 964,
+            "p99": 1066,
+            "max": 1195
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3607,
+              "headroom_min": 2901,
+              "headroom_mean": 3575.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7703,
+              "headroom_min": 6997,
+              "headroom_mean": 7671.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11799,
+              "headroom_min": 11093,
+              "headroom_mean": 11767.1
+            }
+          }
+        },
+        "scen_a_mldsa44": {
+          "dist": {
+            "min": 3928,
+            "p50": 4158,
+            "mean": 4189.9,
+            "p95": 4633,
+            "p99": 4735,
+            "max": 4864
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 114,
+              "breaks_pct": 57.0,
+              "headroom_p50": -62,
+              "headroom_min": -768,
+              "headroom_mean": -93.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4034,
+              "headroom_min": 3328,
+              "headroom_mean": 4002.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8130,
+              "headroom_min": 7424,
+              "headroom_mean": 8098.1
+            }
+          }
+        },
+        "scen_a_fndsa512": {
+          "dist": {
+            "min": 1759,
+            "p50": 1989,
+            "mean": 2020.9,
+            "p95": 2464,
+            "p99": 2566,
+            "max": 2695
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2107,
+              "headroom_min": 1401,
+              "headroom_mean": 2075.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6203,
+              "headroom_min": 5497,
+              "headroom_mean": 6171.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10299,
+              "headroom_min": 9593,
+              "headroom_mean": 10267.1
+            }
+          }
+        },
+        "scen_b_ed25519": {
+          "dist": {
+            "min": 259,
+            "p50": 489,
+            "mean": 520.9,
+            "p95": 964,
+            "p99": 1066,
+            "max": 1195
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3607,
+              "headroom_min": 2901,
+              "headroom_mean": 3575.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7703,
+              "headroom_min": 6997,
+              "headroom_mean": 7671.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11799,
+              "headroom_min": 11093,
+              "headroom_mean": 11767.1
+            }
+          }
+        },
+        "scen_b_mldsa44": {
+          "dist": {
+            "min": 3928,
+            "p50": 4158,
+            "mean": 4520.1,
+            "p95": 7840,
+            "p99": 8038,
+            "max": 12202
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 117,
+              "breaks_pct": 58.5,
+              "headroom_p50": -62,
+              "headroom_min": -8106,
+              "headroom_mean": -424.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 1,
+              "breaks_pct": 0.5,
+              "headroom_p50": 4034,
+              "headroom_min": -4010,
+              "headroom_mean": 3671.9
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8130,
+              "headroom_min": 86,
+              "headroom_mean": 7767.9
+            }
+          }
+        },
+        "scen_b_fndsa512": {
+          "dist": {
+            "min": 1759,
+            "p50": 1989,
+            "mean": 2155.9,
+            "p95": 3502,
+            "p99": 3700,
+            "max": 5695
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 1,
+              "breaks_pct": 0.5,
+              "headroom_p50": 2107,
+              "headroom_min": -1599,
+              "headroom_mean": 1940.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6203,
+              "headroom_min": 2497,
+              "headroom_mean": 6036.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10299,
+              "headroom_min": 6593,
+              "headroom_mean": 10132.1
+            }
+          }
+        },
+        "scen_c_plus1_ed25519": {
+          "dist": {
+            "min": 356,
+            "p50": 586,
+            "mean": 617.9,
+            "p95": 1061,
+            "p99": 1163,
+            "max": 1292
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3510,
+              "headroom_min": 2804,
+              "headroom_mean": 3478.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7606,
+              "headroom_min": 6900,
+              "headroom_mean": 7574.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11702,
+              "headroom_min": 10996,
+              "headroom_mean": 11670.1
+            }
+          }
+        },
+        "scen_c_plus1_mldsa44": {
+          "dist": {
+            "min": 7694,
+            "p50": 7924,
+            "mean": 8286.1,
+            "p95": 11606,
+            "p99": 11804,
+            "max": 15968
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3828,
+              "headroom_min": -11872,
+              "headroom_mean": -4190.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 61,
+              "breaks_pct": 30.5,
+              "headroom_p50": 268,
+              "headroom_min": -7776,
+              "headroom_mean": -94.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 1,
+              "breaks_pct": 0.5,
+              "headroom_p50": 4364,
+              "headroom_min": -3680,
+              "headroom_mean": 4001.9
+            }
+          }
+        },
+        "scen_c_plus1_fndsa512": {
+          "dist": {
+            "min": 3356,
+            "p50": 3586,
+            "mean": 3752.9,
+            "p95": 5099,
+            "p99": 5297,
+            "max": 7292
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 21,
+              "breaks_pct": 10.5,
+              "headroom_p50": 510,
+              "headroom_min": -3196,
+              "headroom_mean": 343.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4606,
+              "headroom_min": 900,
+              "headroom_mean": 4439.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8702,
+              "headroom_min": 4996,
+              "headroom_mean": 8535.1
+            }
+          }
+        },
+        "scen_c_plus2_ed25519": {
+          "dist": {
+            "min": 453,
+            "p50": 683,
+            "mean": 714.9,
+            "p95": 1158,
+            "p99": 1260,
+            "max": 1389
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3413,
+              "headroom_min": 2707,
+              "headroom_mean": 3381.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7509,
+              "headroom_min": 6803,
+              "headroom_mean": 7477.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11605,
+              "headroom_min": 10899,
+              "headroom_mean": 11573.1
+            }
+          }
+        },
+        "scen_c_plus2_mldsa44": {
+          "dist": {
+            "min": 11460,
+            "p50": 11690,
+            "mean": 12052.1,
+            "p95": 15372,
+            "p99": 15570,
+            "max": 19734
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -7594,
+              "headroom_min": -15638,
+              "headroom_mean": -7956.1
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3498,
+              "headroom_min": -11542,
+              "headroom_mean": -3860.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 17,
+              "breaks_pct": 8.5,
+              "headroom_p50": 598,
+              "headroom_min": -7446,
+              "headroom_mean": 235.9
+            }
+          }
+        },
+        "scen_c_plus2_fndsa512": {
+          "dist": {
+            "min": 4953,
+            "p50": 5183,
+            "mean": 5349.9,
+            "p95": 6696,
+            "p99": 6894,
+            "max": 8889
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1087,
+              "headroom_min": -4793,
+              "headroom_mean": -1253.9
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 1,
+              "breaks_pct": 0.5,
+              "headroom_p50": 3009,
+              "headroom_min": -697,
+              "headroom_mean": 2842.1
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7105,
+              "headroom_min": 3399,
+              "headroom_mean": 6938.1
+            }
+          }
+        },
+        "fixed_1sig_ed25519": {
+          "dist": {
+            "min": 259,
+            "p50": 482,
+            "mean": 512.2,
+            "p95": 964,
+            "p99": 1026,
+            "max": 1066
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3614,
+              "headroom_min": 3030,
+              "headroom_mean": 3583.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7710,
+              "headroom_min": 7126,
+              "headroom_mean": 7679.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11806,
+              "headroom_min": 11222,
+              "headroom_mean": 11775.8
+            }
+          }
+        },
+        "fixed_1sig_mldsa44": {
+          "dist": {
+            "min": 3928,
+            "p50": 4151,
+            "mean": 4181.2,
+            "p95": 4633,
+            "p99": 4695,
+            "max": 4735
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 109,
+              "breaks_pct": 54.5,
+              "headroom_p50": -55,
+              "headroom_min": -639,
+              "headroom_mean": -85.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4041,
+              "headroom_min": 3457,
+              "headroom_mean": 4010.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8137,
+              "headroom_min": 7553,
+              "headroom_mean": 8106.8
+            }
+          }
+        },
+        "fixed_1sig_fndsa512": {
+          "dist": {
+            "min": 1759,
+            "p50": 1982,
+            "mean": 2012.2,
+            "p95": 2464,
+            "p99": 2526,
+            "max": 2566
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 2114,
+              "headroom_min": 1530,
+              "headroom_mean": 2083.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 6210,
+              "headroom_min": 5626,
+              "headroom_mean": 6179.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 10306,
+              "headroom_min": 9722,
+              "headroom_mean": 10275.8
+            }
+          }
+        },
+        "fixed_2sig_ed25519": {
+          "dist": {
+            "min": 356,
+            "p50": 579,
+            "mean": 609.2,
+            "p95": 1061,
+            "p99": 1123,
+            "max": 1163
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3517,
+              "headroom_min": 2933,
+              "headroom_mean": 3486.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7613,
+              "headroom_min": 7029,
+              "headroom_mean": 7582.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11709,
+              "headroom_min": 11125,
+              "headroom_mean": 11678.8
+            }
+          }
+        },
+        "fixed_2sig_mldsa44": {
+          "dist": {
+            "min": 7694,
+            "p50": 7917,
+            "mean": 7947.2,
+            "p95": 8399,
+            "p99": 8461,
+            "max": 8501
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3821,
+              "headroom_min": -4405,
+              "headroom_mean": -3851.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 45,
+              "breaks_pct": 22.5,
+              "headroom_p50": 275,
+              "headroom_min": -309,
+              "headroom_mean": 244.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4371,
+              "headroom_min": 3787,
+              "headroom_mean": 4340.8
+            }
+          }
+        },
+        "fixed_2sig_fndsa512": {
+          "dist": {
+            "min": 3356,
+            "p50": 3579,
+            "mean": 3609.2,
+            "p95": 4061,
+            "p99": 4123,
+            "max": 4163
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 5,
+              "breaks_pct": 2.5,
+              "headroom_p50": 517,
+              "headroom_min": -67,
+              "headroom_mean": 486.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 4613,
+              "headroom_min": 4029,
+              "headroom_mean": 4582.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 8709,
+              "headroom_min": 8125,
+              "headroom_mean": 8678.8
+            }
+          }
+        },
+        "fixed_3sig_ed25519": {
+          "dist": {
+            "min": 453,
+            "p50": 676,
+            "mean": 706.2,
+            "p95": 1158,
+            "p99": 1220,
+            "max": 1260
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3420,
+              "headroom_min": 2836,
+              "headroom_mean": 3389.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7516,
+              "headroom_min": 6932,
+              "headroom_mean": 7485.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11612,
+              "headroom_min": 11028,
+              "headroom_mean": 11581.8
+            }
+          }
+        },
+        "fixed_3sig_mldsa44": {
+          "dist": {
+            "min": 11460,
+            "p50": 11683,
+            "mean": 11713.2,
+            "p95": 12165,
+            "p99": 12227,
+            "max": 12267
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -7587,
+              "headroom_min": -8171,
+              "headroom_mean": -7617.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3491,
+              "headroom_min": -4075,
+              "headroom_mean": -3521.2
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 605,
+              "headroom_min": 21,
+              "headroom_mean": 574.8
+            }
+          }
+        },
+        "fixed_3sig_fndsa512": {
+          "dist": {
+            "min": 4953,
+            "p50": 5176,
+            "mean": 5206.2,
+            "p95": 5658,
+            "p99": 5720,
+            "max": 5760
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -1080,
+              "headroom_min": -1664,
+              "headroom_mean": -1110.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3016,
+              "headroom_min": 2432,
+              "headroom_mean": 2985.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7112,
+              "headroom_min": 6528,
+              "headroom_mean": 7081.8
+            }
+          }
+        },
+        "fixed_4sig_ed25519": {
+          "dist": {
+            "min": 550,
+            "p50": 773,
+            "mean": 803.2,
+            "p95": 1255,
+            "p99": 1317,
+            "max": 1357
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 3323,
+              "headroom_min": 2739,
+              "headroom_mean": 3292.8
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 7419,
+              "headroom_min": 6835,
+              "headroom_mean": 7388.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 11515,
+              "headroom_min": 10931,
+              "headroom_mean": 11484.8
+            }
+          }
+        },
+        "fixed_4sig_mldsa44": {
+          "dist": {
+            "min": 15226,
+            "p50": 15449,
+            "mean": 15479.2,
+            "p95": 15931,
+            "p99": 15993,
+            "max": 16033
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -11353,
+              "headroom_min": -11937,
+              "headroom_mean": -11383.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -7257,
+              "headroom_min": -7841,
+              "headroom_mean": -7287.2
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -3161,
+              "headroom_min": -3745,
+              "headroom_mean": -3191.2
+            }
+          }
+        },
+        "fixed_4sig_fndsa512": {
+          "dist": {
+            "min": 6550,
+            "p50": 6773,
+            "mean": 6803.2,
+            "p95": 7255,
+            "p99": 7317,
+            "max": 7357
+          },
+          "caps": {
+            "4096": {
+              "cap": 4096,
+              "breaks_count": 200,
+              "breaks_pct": 100.0,
+              "headroom_p50": -2677,
+              "headroom_min": -3261,
+              "headroom_mean": -2707.2
+            },
+            "8192": {
+              "cap": 8192,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 1419,
+              "headroom_min": 835,
+              "headroom_mean": 1388.8
+            },
+            "12288": {
+              "cap": 12288,
+              "breaks_count": 0,
+              "breaks_pct": 0.0,
+              "headroom_p50": 5515,
+              "headroom_min": 4931,
+              "headroom_mean": 5484.8
+            }
+          }
+        }
+      }
+    }
+  ]
+}

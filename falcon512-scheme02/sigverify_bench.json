@@ -1,0 +1,156 @@
+{
+  "cpu_model": "Intel(R) Xeon(R) Processor",
+  "logical_cores": 8,
+  "rustc_version": "rustc 1.85.1",
+  "message_bytes": 1260,
+  "slot_duration_ms": 200,
+  "schemes": [
+    {
+      "scheme": "Ed25519",
+      "scheme_tag": "0x00",
+      "crate_used": "ed25519-dalek 2.2.0",
+      "pk_bytes": 32,
+      "sig_bytes": 64,
+      "typed_signer_wire_bytes": 65,
+      "verify_arithmetic": "Curve25519 integer field arithmetic (non-PQ)",
+      "keygen": {
+        "iterations": 200,
+        "p50_us": 14.76,
+        "mean_us": 14.83,
+        "p95_us": 15.01,
+        "p99_us": 15.21,
+        "min_us": 14.6,
+        "max_us": 23.9,
+        "ops_per_sec": 67429.6
+      },
+      "sign": {
+        "iterations": 500,
+        "p50_us": 20.1,
+        "mean_us": 20.15,
+        "p95_us": 20.47,
+        "p99_us": 20.82,
+        "min_us": 19.69,
+        "max_us": 27.94,
+        "ops_per_sec": 49630.1
+      },
+      "verify_single_thread": {
+        "iterations": 2000,
+        "p50_us": 41.73,
+        "mean_us": 42.48,
+        "p95_us": 43.81,
+        "p99_us": 49.47,
+        "min_us": 41.25,
+        "max_us": 118.55,
+        "ops_per_sec": 23541.9
+      },
+      "verify_parallel_batch": {
+        "threads": 8,
+        "batch_size": 8192,
+        "rounds": 5,
+        "median_ms": 46.35,
+        "ops_per_sec": 176757.7,
+        "per_200ms_slot_100pct": 35351.5,
+        "per_200ms_slot_50pct": 17675.8,
+        "per_200ms_slot_20pct": 7070.3
+      }
+    },
+    {
+      "scheme": "ML-DSA-44",
+      "scheme_tag": "0x01",
+      "crate_used": "fips204 0.4.6 (FIPS 204)",
+      "pk_bytes": 1312,
+      "sig_bytes": 2420,
+      "typed_signer_wire_bytes": 3734,
+      "verify_arithmetic": "100% integer NTT arithmetic (mod q = 8380417)",
+      "keygen": {
+        "iterations": 200,
+        "p50_us": 163.29,
+        "mean_us": 166.11,
+        "p95_us": 179.31,
+        "p99_us": 195.39,
+        "min_us": 161.27,
+        "max_us": 206.78,
+        "ops_per_sec": 6020.0
+      },
+      "sign": {
+        "iterations": 300,
+        "p50_us": 251.98,
+        "mean_us": 332.91,
+        "p95_us": 753.52,
+        "p99_us": 1053.18,
+        "min_us": 127.05,
+        "max_us": 1487.02,
+        "ops_per_sec": 3003.8
+      },
+      "verify_single_thread": {
+        "iterations": 2000,
+        "p50_us": 97.98,
+        "mean_us": 103.95,
+        "p95_us": 103.27,
+        "p99_us": 131.97,
+        "min_us": 97.34,
+        "max_us": 9789.29,
+        "ops_per_sec": 9620.4
+      },
+      "verify_parallel_batch": {
+        "threads": 8,
+        "batch_size": 4096,
+        "rounds": 5,
+        "median_ms": 56.2,
+        "ops_per_sec": 72881.3,
+        "per_200ms_slot_100pct": 14576.3,
+        "per_200ms_slot_50pct": 7288.1,
+        "per_200ms_slot_20pct": 2915.3
+      }
+    },
+    {
+      "scheme": "FN-DSA-512",
+      "scheme_tag": "0x02",
+      "crate_used": "tide-fn-dsa 0.5.0 (pure Rust FN-DSA-512 / Falcon-512 padded)",
+      "pk_bytes": 897,
+      "sig_bytes": 666,
+      "typed_signer_wire_bytes": 1565,
+      "verify_arithmetic": "100% integer NTT arithmetic (mod q = 12289, zero floating point)",
+      "keygen": {
+        "iterations": 60,
+        "p50_us": 3054.62,
+        "mean_us": 3334.58,
+        "p95_us": 4715.63,
+        "p99_us": 5862.94,
+        "min_us": 2784.13,
+        "max_us": 6343.6,
+        "ops_per_sec": 299.9
+      },
+      "sign": {
+        "iterations": 300,
+        "p50_us": 212.65,
+        "mean_us": 213.74,
+        "p95_us": 223.84,
+        "p99_us": 238.43,
+        "min_us": 202.73,
+        "max_us": 258.05,
+        "ops_per_sec": 4678.6
+      },
+      "verify_single_thread": {
+        "iterations": 2000,
+        "p50_us": 18.69,
+        "mean_us": 19.09,
+        "p95_us": 20.32,
+        "p99_us": 20.62,
+        "min_us": 18.47,
+        "max_us": 36.43,
+        "ops_per_sec": 52379.2
+      },
+      "verify_parallel_batch": {
+        "threads": 8,
+        "batch_size": 8192,
+        "rounds": 5,
+        "median_ms": 23.15,
+        "ops_per_sec": 353920.2,
+        "per_200ms_slot_100pct": 70784.0,
+        "per_200ms_slot_50pct": 35392.0,
+        "per_200ms_slot_20pct": 14156.8
+      }
+    }
+  ]
+}

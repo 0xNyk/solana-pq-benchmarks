@@ -1,0 +1,222 @@
+{
+  "constants": {
+    "slot_ms": 200,
+    "slots_per_sec": 5,
+    "data_shred_payload_bytes": 963,
+    "max_data_shreds_per_slot": 32768,
+    "max_slot_payload_bytes": 31555584,
+    "fec_ratio": "32:32 (2x total shreds)",
+    "udp_shred_packet_bytes": 1228,
+    "exact_mean_signers_mainnet_1000": 1.138,
+    "mean_wire_bytes_scen_b": {
+      "ed25519": 1444.1,
+      "mldsa44": 5619.4,
+      "fndsa512": 3151.1
+    },
+    "p50_wire_bytes_scen_b": {
+      "ed25519": 1325,
+      "mldsa44": 5131,
+      "fndsa512": 2962
+    },
+    "simd0781_pruned_mean_tx_bytes": 1402.1
+  },
+  "tps_models": {
+    "1000": {
+      "ed25519": {
+        "txs_per_200ms_slot": 200,
+        "mean_tx_bytes": 1444.1,
+        "shreds_per_tx_data": 1.5,
+        "slot_payload_mb": 0.289,
+        "data_shreds_per_slot": 300,
+        "total_shreds_with_fec": 600,
+        "pct_of_32768_shred_cap": 0.92,
+        "turbine_1x_stream_mbps": 29.47,
+        "raw_blockstore_tb_per_day": 0.125,
+        "rpc_getblock_b64_mb_per_slot": 0.385,
+        "rpc_getblock_b64_mbps_per_reader": 15.4,
+        "with_simd0781_pruned_tb_per_day": 0.121,
+        "with_simd0781_rpc_omit_mbps_per_reader": 14.96
+      },
+      "mldsa44": {
+        "txs_per_200ms_slot": 200,
+        "mean_tx_bytes": 5619.4,
+        "shreds_per_tx_data": 5.84,
+        "slot_payload_mb": 1.124,
+        "data_shreds_per_slot": 1168,
+        "total_shreds_with_fec": 2336,
+        "pct_of_32768_shred_cap": 3.56,
+        "turbine_1x_stream_mbps": 114.74,
+        "raw_blockstore_tb_per_day": 0.486,
+        "rpc_getblock_b64_mb_per_slot": 1.499,
+        "rpc_getblock_b64_mbps_per_reader": 59.94,
+        "with_simd0781_pruned_tb_per_day": 0.121,
+        "with_simd0781_rpc_omit_mbps_per_reader": 14.96
+      },
+      "fndsa512": {
+        "txs_per_200ms_slot": 200,
+        "mean_tx_bytes": 3151.1,
+        "shreds_per_tx_data": 3.27,
+        "slot_payload_mb": 0.63,
+        "data_shreds_per_slot": 655,
+        "total_shreds_with_fec": 1310,
+        "pct_of_32768_shred_cap": 2.0,
+        "turbine_1x_stream_mbps": 64.35,
+        "raw_blockstore_tb_per_day": 0.272,
+        "rpc_getblock_b64_mb_per_slot": 0.84,
+        "rpc_getblock_b64_mbps_per_reader": 33.61,
+        "with_simd0781_pruned_tb_per_day": 0.121,
+        "with_simd0781_rpc_omit_mbps_per_reader": 14.96
+      },
+      "fndsa512_vs_mldsa44_reduction_pct": 43.92
+    },
+    "3000": {
+      "ed25519": {
+        "txs_per_200ms_slot": 600,
+        "mean_tx_bytes": 1444.1,
+        "shreds_per_tx_data": 1.5,
+        "slot_payload_mb": 0.866,
+        "data_shreds_per_slot": 900,
+        "total_shreds_with_fec": 1800,
+        "pct_of_32768_shred_cap": 2.75,
+        "turbine_1x_stream_mbps": 88.42,
+        "raw_blockstore_tb_per_day": 0.374,
+        "rpc_getblock_b64_mb_per_slot": 1.155,
+        "rpc_getblock_b64_mbps_per_reader": 46.21,
+        "with_simd0781_pruned_tb_per_day": 0.363,
+        "with_simd0781_rpc_omit_mbps_per_reader": 44.87
+      },
+      "mldsa44": {
+        "txs_per_200ms_slot": 600,
+        "mean_tx_bytes": 5619.4,
+        "shreds_per_tx_data": 5.84,
+        "slot_payload_mb": 3.372,
+        "data_shreds_per_slot": 3502,
+        "total_shreds_with_fec": 7004,
+        "pct_of_32768_shred_cap": 10.69,
+        "turbine_1x_stream_mbps": 344.04,
+        "raw_blockstore_tb_per_day": 1.457,
+        "rpc_getblock_b64_mb_per_slot": 4.496,
+        "rpc_getblock_b64_mbps_per_reader": 179.82,
+        "with_simd0781_pruned_tb_per_day": 0.363,
+        "with_simd0781_rpc_omit_mbps_per_reader": 44.87
+      },
+      "fndsa512": {
+        "txs_per_200ms_slot": 600,
+        "mean_tx_bytes": 3151.1,
+        "shreds_per_tx_data": 3.27,
+        "slot_payload_mb": 1.891,
+        "data_shreds_per_slot": 1964,
+        "total_shreds_with_fec": 3928,
+        "pct_of_32768_shred_cap": 5.99,
+        "turbine_1x_stream_mbps": 192.94,
+        "raw_blockstore_tb_per_day": 0.817,
+        "rpc_getblock_b64_mb_per_slot": 2.521,
+        "rpc_getblock_b64_mbps_per_reader": 100.84,
+        "with_simd0781_pruned_tb_per_day": 0.363,
+        "with_simd0781_rpc_omit_mbps_per_reader": 44.87
+      },
+      "fndsa512_vs_mldsa44_reduction_pct": 43.92
+    },
+    "5000": {
+      "ed25519": {
+        "txs_per_200ms_slot": 1000,
+        "mean_tx_bytes": 1444.1,
+        "shreds_per_tx_data": 1.5,
+        "slot_payload_mb": 1.444,
+        "data_shreds_per_slot": 1500,
+        "total_shreds_with_fec": 3000,
+        "pct_of_32768_shred_cap": 4.58,
+        "turbine_1x_stream_mbps": 147.36,
+        "raw_blockstore_tb_per_day": 0.624,
+        "rpc_getblock_b64_mb_per_slot": 1.925,
+        "rpc_getblock_b64_mbps_per_reader": 77.02,
+        "with_simd0781_pruned_tb_per_day": 0.606,
+        "with_simd0781_rpc_omit_mbps_per_reader": 74.78
+      },
+      "mldsa44": {
+        "txs_per_200ms_slot": 1000,
+        "mean_tx_bytes": 5619.4,
+        "shreds_per_tx_data": 5.84,
+        "slot_payload_mb": 5.619,
+        "data_shreds_per_slot": 5836,
+        "total_shreds_with_fec": 11672,
+        "pct_of_32768_shred_cap": 17.81,
+        "turbine_1x_stream_mbps": 573.33,
+        "raw_blockstore_tb_per_day": 2.428,
+        "rpc_getblock_b64_mb_per_slot": 7.493,
+        "rpc_getblock_b64_mbps_per_reader": 299.7,
+        "with_simd0781_pruned_tb_per_day": 0.606,
+        "with_simd0781_rpc_omit_mbps_per_reader": 74.78
+      },
+      "fndsa512": {
+        "txs_per_200ms_slot": 1000,
+        "mean_tx_bytes": 3151.1,
+        "shreds_per_tx_data": 3.27,
+        "slot_payload_mb": 3.151,
+        "data_shreds_per_slot": 3273,
+        "total_shreds_with_fec": 6546,
+        "pct_of_32768_shred_cap": 9.99,
+        "turbine_1x_stream_mbps": 321.54,
+        "raw_blockstore_tb_per_day": 1.361,
+        "rpc_getblock_b64_mb_per_slot": 4.201,
+        "rpc_getblock_b64_mbps_per_reader": 168.06,
+        "with_simd0781_pruned_tb_per_day": 0.606,
+        "with_simd0781_rpc_omit_mbps_per_reader": 74.78
+      },
+      "fndsa512_vs_mldsa44_reduction_pct": 43.92
+    }
+  },
+  "fee_subsidy_model": {
+    "ed25519": {
+      "typed_signer_bytes": 65,
+      "excess_bytes_per_signer": 0,
+      "flat_fee_lamports_per_sig": 5000,
+      "lamports_per_byte_flat": 76.92,
+      "subsidy_ratio_vs_ed25519_typed65": 1.0,
+      "subsidy_ratio_vs_ed25519_raw64": 1.02,
+      "simd0781_fee_1sig_lamports": 5000,
+      "simd0781_fee_2sig_lamports": 10000,
+      "min_2sig_tx_bytes": 286,
+      "txs_to_saturate_32768_shreds": 110334,
+      "shred_saturation_cu_pct_of_60m": 349.21,
+      "shred_saturation_cost_flat_sol_slot": 1.1033,
+      "shred_saturation_cost_0781_sol_slot": 1.1033,
+      "raw_flood_cost_flat_sol_per_tb": 34963.7,
+      "raw_flood_cost_0781_sol_per_tb": 34963.7
+    },
+    "mldsa44": {
+      "typed_signer_bytes": 3734,
+      "excess_bytes_per_signer": 3669,
+      "flat_fee_lamports_per_sig": 5000,
+      "lamports_per_byte_flat": 1.34,
+      "subsidy_ratio_vs_ed25519_typed65": 57.45,
+      "subsidy_ratio_vs_ed25519_raw64": 58.34,
+      "simd0781_fee_1sig_lamports": 295000,
+      "simd0781_fee_2sig_lamports": 585000,
+      "min_2sig_tx_bytes": 7624,
+      "txs_to_saturate_32768_shreds": 4138,
+      "shred_saturation_cu_pct_of_60m": 13.1,
+      "shred_saturation_cost_flat_sol_slot": 0.0414,
+      "shred_saturation_cost_0781_sol_slot": 2.4207,
+      "raw_flood_cost_flat_sol_per_tb": 1312.0,
+      "raw_flood_cost_0781_sol_per_tb": 76712.3
+    },
+    "fndsa512": {
+      "typed_signer_bytes": 1565,
+      "excess_bytes_per_signer": 1500,
+      "flat_fee_lamports_per_sig": 5000,
+      "lamports_per_byte_flat": 3.19,
+      "subsidy_ratio_vs_ed25519_typed65": 24.08,
+      "subsidy_ratio_vs_ed25519_raw64": 24.45,
+      "simd0781_fee_1sig_lamports": 125000,
+      "simd0781_fee_2sig_lamports": 245000,
+      "min_2sig_tx_bytes": 3286,
+      "txs_to_saturate_32768_shreds": 9603,
+      "shred_saturation_cu_pct_of_60m": 30.39,
+      "shred_saturation_cost_flat_sol_slot": 0.096,
+      "shred_saturation_cost_0781_sol_slot": 2.3527,
+      "raw_flood_cost_flat_sol_per_tb": 3042.3,
+      "raw_flood_cost_0781_sol_per_tb": 74557.3
+    }
+  }
+}
