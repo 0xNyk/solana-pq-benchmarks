@@ -41,8 +41,8 @@
 | hybrid_50_50 | 100% | 4,558.9 | 9,133.3 | 1,425.3 / 3,134.8 | 9,150.9 | 7,575.5 (-17.2%) | 448.6 | 1345.9 | 1.896 -> 0.593 | -68.7% | 234.1 / 317.0 -> 73.2 | 342.4 -> 79.0 |
 
 **Key Packing Observations:**
-- **Separating Body & Witness Shreds Adds Negligible Live Wire Overhead:** Across 5,000 TPS configs, splitting into two independent 32-shred FEC streams adds only **~16 to 20 shreds/slot (+0.15% to +0.65%)** from dual FEC-set tail rounding + 32 B `witness_root` per entry.
-- **Optional 32:16 Witness FEC:** Reducing witness-plane FEC from `32:32` to `32:16` cuts live total shreds at 5,000 TPS / 100% ML-DSA-44 from `11,701.5` to `9,489.5` (**-18.9%** live Turbine bandwidth, saving `108.7 Mbps` on the 1x stream).
+- **Separating Body & Witness Shreds Adds Little Modeled Wire Overhead:** Across 5,000 TPS configs, splitting into two independent 32-shred FEC streams adds only **~16 to 20 shreds/slot (+0.15% to +0.65%)** from dual FEC-set tail rounding + 32 B `witness_root` per entry.
+- **Optional 32:16 Witness FEC:** Reducing witness-plane FEC from `32:32` to `32:16` cuts modeled total shreds at 5,000 TPS / 100% ML-DSA-44 from `11,701.5` to `9,489.5` (**-18.9%** modeled Turbine bandwidth, saving `108.7 Mbps` on the 1x stream).
 
 ### 3.1 Multi-Throughput Snapshot (1,000 / 3,000 / 5,000 TPS at 10% / 50% / 100% PQ)
 
